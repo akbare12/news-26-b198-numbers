@@ -124,11 +124,10 @@ CARDS = [
          head="KIM TOURS NUCLEAR PLANT, URGES TACTICAL NUKES",
          deck="Kim visits nuclear-material factory; urges wider tactical nuclear use.",
          src="KCNA / AP", art="nkorea"),
-    dict(n=9, tag="C", region="NORTH AMERICA", city="Washington",
-         head="FCC CLEARS SPACEX 1M ORBITAL DATA CENTRES",
-         deck="First US approval for data centres in space; satellites to "
-              "carry AI chips. Approved 25 Nov.",
-         src="NPR / BBC", art="spacex"),
+    dict(n=9, tag="R", region="AFRICA", city="Mombasa",
+         head="MACKENZIE CONVICTED OF TERRORISM",
+         deck="Shakahola cult leader guilty on five terror counts.",
+         src="Reuters", art="court"),
     dict(n=10, tag="C", region="EUROPE", city="London",
          head="UK NET MIGRATION FALLS TO 77,000",
          deck="Lowest since 1997 outside Covid; down from 204,000 a year "
@@ -137,7 +136,7 @@ CARDS = [
     dict(n=11, tag="R", region="EUROPE", city="Moscow",
          head="RUSSIA APPROVES RECORD MILITARY BUDGET",
          deck="Biggest post-Soviet defence budget signed off as the war grinds on.",
-         src="10things.news", art="russia"),
+         src="Reuters", art="russia"),
     dict(n=12, tag="C", region="ASIA", city="Bangkok",
          head="OIL DEPOT BLAST HURTS 7 IN BANGKOK",
          deck="Blast at a Bangkok oil depot; fire out in 30 min, evacuation alert on.",
@@ -145,12 +144,12 @@ CARDS = [
     dict(n=13, tag="C", region="EUROPE", city="Cologne",
          head="TWO HELD OVER GERMAN SYNAGOGUE PLOT",
          deck="Iraqi suspects held in Cologne and Heidelberg over a March attack plot.",
-         src="WORLD NOW", art="germany"),
+         src="Reuters", art="germany"),
 ]
 
 ALSO = [
     (14, "CL", "MIDDLE EAST", "IRGC claims 2 tankers hit by mines off Oman"),
-    (15, "C", "MIDDLE EAST", "UKMTO: blast by tanker 50 nm west of Dubai"),
+    (15, "CL", "MIDDLE EAST", "UKMTO: blast by tanker 50 nm west of Dubai · 25 Nov"),
     (16, "C", "MIDDLE EAST", "Saudi coalition hits 50 Houthi targets"),
     (17, "C", "NORTH AMERICA", "Trump orders probe into GDP data"),
     (18, "C", "MIDDLE EAST", "Iraq PM cracks down on two armed factions"),
@@ -162,24 +161,24 @@ ALSO = [
     (24, "C", "NORTH AMERICA", "Philadelphia parade cancelled in the storm"),
     (25, "C", "GLOBAL", "Stocks rebound: STOXX +1.6%, MSCI +0.4%"),
     (26, "C", "GLOBAL", "Gold $3,572/oz, down 0.2% on the day"),
-    (27, "R", "EUROPE", "Ukraine drones damage 5 jets at Savasleyka"),
+    (27, "R", "EUROPE", "Ukraine drones damage 5 jets at Savasleyka · 25 Nov"),
     (28, "C", "EUROPE", "Norse Atlantic grounds all flights"),
-    (29, "C", "EUROPE", "Poundland in administration; 11,000 jobs at risk"),
-    (30, "C", "ASIA", "Malaysia sues Google for $146m"),
+    (29, "CL", "EUROPE", "Poundland in administration, 11,000 jobs at risk · 25 Nov"),
+    (30, "CL", "ASIA", "Malaysia sues Google for $146m · 25 Nov"),
     (31, "C", "AFRICA", "Kenya court halts US-backed Ebola facility"),
     (32, "R", "NORTH AMERICA", "Kushner calls Putin a 'significant figure'"),
     (33, "C", "EUROPE", "Copernicus: longest stretch above 2C warming"),
     (34, "R", "ASIA", "Nvidia halts AI server shipments to 4 nations"),
-    (35, "C", "NORTH AMERICA", "US Bitcoin funds hit record $4.94bn"),
-    (36, "R", "MIDDLE EAST", "Eisenkot seals first Israel coalition deal"),
-    (37, "R", "EUROPE", "Merz: Russia's aims go beyond Ukraine"),
+    (35, "R", "NORTH AMERICA", "US Bitcoin funds hit record $4.94bn Nov outflows · 25 Nov"),
+    (36, "R", "MIDDLE EAST", "Eisenkot seals first coalition deal · 25 Nov"),
+    (37, "R", "EUROPE", "Merz: Russia's aims go beyond Ukraine · 25 Nov"),
     (38, "CL", "MIDDLE EAST", "Houthi claim on Ras Tanura refinery - 25 Nov"),
 ]
 
 STRIP = [
     ("$149.30", "NVIDIA CLOSE, WED"),
     ("-3.91%", "NVIDIA, WED CLOSE"),
-    ("1M", "ORBITAL DATA SATELLITES"),
+    ("3.25%", "BANK OF KOREA RATE"),
     ("8BN", "BABCOCK ORDER BOOK"),
     ("9", "KILLED IN GAZA OVERNIGHT"),
     ("113", "DRONES OVER UKRAINE"),
@@ -206,7 +205,7 @@ DATECHECK = [
 CITIES = {  # lon, lat — pins must sit on these cities
     1: (-74.0, 40.7), 2: (72.83, 18.97), 3: (6.14, 46.2),
     4: (34.35, 31.42), 5: (30.52, 50.45), 6: (106.8, -6.6),
-    7: (35.2, 31.77), 8: (125.75, 39.03), 9: (-77.04, 38.9),
+    7: (35.2, 31.77), 8: (125.75, 39.03), 9: (39.67, -4.05),
     10: (-0.12, 51.5), 11: (37.6, 55.75), 12: (100.5, 13.75),
     13: (6.96, 50.94),
 }
@@ -310,6 +309,15 @@ def scene(d, box, kind):
         d.rectangle([x0, y1 - 12, x1, y1], fill=(120, 100, 80))
         d.polygon([(cx - 16, y0 + 22), (cx + 16, y0 + 22), (cx, y0 + 40)],
                   fill=NAVY)
+    elif kind == "court":
+        d.rectangle(box, fill=(52, 58, 84))
+        d.rectangle([x0, y0 + 6, x1, y0 + 14], fill=(200, 190, 170))
+        for px in (x0 + 12, cx - 6, x1 - 24):
+            d.rectangle([px, y0 + 14, px + 12, y1 - 8], fill=(220, 210, 190))
+        d.rectangle([x0, y1 - 8, x1, y1], fill=(200, 190, 170))
+        d.rectangle([cx - 16, y0 + 26, cx + 16, y0 + 34], fill=(150, 100, 50))
+        d.line([cx + 8, y0 + 34, cx + 20, y0 + 50], fill=(180, 130, 70), width=4)
+        d.ellipse([cx - 20, y0 + 48, cx + 20, y0 + 54], fill=(120, 90, 60))
     elif kind == "nkorea":
         d.rectangle(box, fill=(120, 60, 60))
         d.rectangle([x0 + 10, y0 + h // 2, x1 - 10, y1], fill=(80, 40, 40))
@@ -320,21 +328,6 @@ def scene(d, box, kind):
         d.ellipse([cx - 4, y0 + 20, cx + 4, y0 + 28], fill=NAVY)
         d.ellipse([cx - 16, y0 + 12, cx - 8, y0 + 20], fill=NAVY)
         d.ellipse([cx + 8, y0 + 12, cx + 16, y0 + 20], fill=NAVY)
-    elif kind == "spacex":
-        d.rectangle(box, fill=(16, 24, 48))
-        for sx, sy in [(x0 + 14, y0 + 12), (x1 - 30, y0 + 30), (cx, y0 + 8),
-                       (x0 + 30, y0 + h - 20), (x1 - 16, y1 - 24)]:
-            d.ellipse([sx, sy, sx + 3, sy + 3], fill=WHITE)
-        d.ellipse([x0 + 6, y0 + 6, x1 - 6, y1 - 6], outline=(120, 160, 220), width=2)
-        d.polygon([(cx, y0 + 8), (cx - 10, y0 + h // 2), (cx + 10, y0 + h // 2)],
-                  fill=(220, 225, 235))
-        d.rectangle([cx - 10, y0 + h // 2, cx + 10, y0 + h // 2 + 16],
-                    fill=(200, 60, 50))
-        d.polygon([(cx - 6, y0 + h // 2 + 16), (cx + 6, y0 + h // 2 + 16),
-                   (cx, y0 + h - 6)], fill=(255, 180, 60))
-        d.rectangle([x0 + 12, y0 + 10, x0 + 20, y0 + 18], fill=(200, 220, 255))
-        d.rectangle([x1 - 22, y0 + h - 22, x1 - 14, y0 + h - 14],
-                    fill=(200, 220, 255))
     elif kind == "ukmig":
         d.rectangle(box, fill=(230, 225, 205))
         d.line([x0 + 8, y0 + 14, x1 - 8, y0 + h - 14], fill=RED, width=3)
@@ -380,8 +373,8 @@ CONTINENTS = [
      (-48, -28), (-58, -35), (-65, -45), (-70, -55), (-73, -40), (-72, -20),
      (-80, -5), (-81, 5)],
     [(-10, 36), (0, 36), (5, 38), (10, 38), (15, 40), (20, 40), (23, 36),
-     (28, 36), (30, 41), (28, 45), (23, 44), (19, 42), (12, 44), (8, 44),
-     (3, 43), (-2, 44), (-9, 43), (-9, 37)],
+     (28, 36), (30, 41), (30, 52), (25, 58), (15, 58), (5, 55), (-2, 52),
+     (-9, 50), (-9, 43), (-9, 37)],
     [(-17, 15), (-10, 30), (0, 35), (10, 37), (20, 32), (32, 31), (35, 28),
      (40, 15), (43, 11), (48, 11), (51, 10), (44, 0), (40, -10), (35, -20),
      (32, -28), (26, -33), (18, -35), (15, -27), (12, -18), (9, -2), (9, 4),
@@ -442,8 +435,9 @@ def draw_map(d, box):
     pins = {}
     # display nudge so pins on near-identical cities stay readable
     # (true coords stay in CITIES; only the drawn dot is nudged)
-    nudge = {1: (-13, -8), 3: (-12, 8), 4: (13, 11), 7: (-8, 10),
-             9: (13, 9), 10: (-14, -8), 11: (12, -8), 13: (2, -14)}
+    nudge = {1: (-13, -8), 3: (0, 6), 4: (13, 11), 5: (0, 8),
+             6: (0, -18), 7: (-8, 10), 10: (-6, -8), 11: (12, -8),
+             12: (0, -18), 13: (8, -6)}
     for n, (lon, lat) in CITIES.items():
         px, py = proj(lon, lat)
         dx, dy = nudge.get(n, (0, 0))
@@ -591,15 +585,15 @@ def render():
         d.text((cx + 6, cy + chh - 11), "Source: " + c["src"],
                font=font(SANS, 9), fill=GREY)
 
-    # map (left) + ALSO (right)
-    y = 740
+    # map (left) + ALSO (right) — starts below the cards' bottom edge
+    y = 754
     mh = 158
     pins = draw_map(d, (x0, y, x0 + 330, y + mh))
     ax = x0 + 340
     d.rectangle([ax, y, x1, y + mh], fill=PAPER, outline=NAVY, width=1)
     d.text((ax + 8, y + 4), "ALSO TODAY - 25 MORE STORIES",
            font=font(SANSB, 11), fill=NAVY)
-    f_a = font(SANS, 10)
+    f_a = font(SANS, 9)
     colw = (x1 - ax - 16) // 2
     for j, (n, tag, r, s) in enumerate(ALSO):
         col = j // 13
@@ -612,24 +606,24 @@ def render():
         d.text((xx + 52, ay), s, font=f_a, fill=INK)
 
     # DATE CHECK — red-bordered box, excluded stories with their dates
-    y = 900
-    d.rectangle([x0, y, x1, y + 66], fill=(255, 245, 240), outline=RED, width=3)
+    y = 916
+    d.rectangle([x0, y, x1, y + 64], fill=(255, 245, 240), outline=RED, width=3)
     d.text((x0 + 8, y + 3), "DATE CHECK - LEFT OUT, OTHER DAYS:",
            font=font(SANSB, 11), fill=RED)
     for j, item in enumerate(DATECHECK):
         col = j // 4
         row = j % 4
-        d.text((x0 + 8 + col * 490, y + 19 + row * 12),
+        d.text((x0 + 8 + col * 490, y + 19 + row * 11),
                "- " + item, font=font(SANS, 10), fill=INK)
 
     # HOW SURE legend + footer
-    y = 972
+    y = 984
     hs = ("HOW SURE:  OFFICIAL = authority  -  CONFIRMED [C] = 2+ outlets  -  "
           "REPORTED [R] = 1 outlet  -  CLAIM [CL] = one side, unverified")
     d.text((x0, y), hs, font=font(SANSB, 10), fill=NAVY)
-    y = 986
-    ft = ("Sources: Reuters - AP - AFP - ANI - Chess.com - ONS - KCNA - NPR - BBC - "
-          "Al Jazeera - UKMTO - Thursday 26 November 2026")
+    y = 996
+    ft = ("Sources: Reuters - AP - ANI - Chess.com - ONS - KCNA - "
+          "Al Jazeera - Civitas Times - UKMTO - Thursday 26 November 2026")
     d.text((x0, y), ft, font=font(SANS, 9), fill=GREY)
     assert y + 12 <= 1010, y
 
@@ -659,9 +653,9 @@ def main():
         assert s["src"] and s["tag"] in ("C", "R", "CL")
     for _, tag, _, _ in ALSO:
         assert tag in ("C", "R", "CL")
-    # 25 Nov material only in ALSO with [CL] + explicit date, or DATE CHECK
+    # 25 Nov material only in ALSO with an explicit date, or DATE CHECK
     for s in HEROES + CARDS:
-        assert "25 Nov" not in s["deck"] or s["n"] == 9  # card 9 notes approval date
+        assert "25 Nov" not in s["deck"]  # no card may carry a 25 Nov date
     img, pins = render()
     assert img.size == (1024, 1024)
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.png")
