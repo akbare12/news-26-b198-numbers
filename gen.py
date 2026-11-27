@@ -186,8 +186,8 @@ STRIP = [
 
 UTC = [
     ("06:00", "87 of 113 drones downed"),
-    ("07:52", "Wreath at Taj memorial"),
-    ("09:35", "UK migration 77,000"),
+    ("07:45", "Bangkok blast"),
+    ("09:30", "UK migration 77,000"),
     ("14:00", "Gukesh Game 3 begins"),
     ("15:00", "NYC wind warning"),
 ]
@@ -653,6 +653,13 @@ def main():
         assert s["src"] and s["tag"] in ("C", "R", "CL")
     for _, tag, _, _ in ALSO:
         assert tag in ("C", "R", "CL")
+    # UTC strip — verified timestamps only: 07:45 Bangkok blast (Reuters
+    # 0745 GMT), 09:30 UK migration 77,000 (ONS 09:30 GMT). Reject the
+    # unverified / wrong times from r1.
+    assert ("07:52", "Wreath at Taj memorial") not in UTC
+    assert ("09:35", "UK migration 77,000") not in UTC
+    assert ("07:45", "Bangkok blast") in UTC
+    assert ("09:30", "UK migration 77,000") in UTC
     # 25 Nov material only in ALSO with an explicit date, or DATE CHECK
     for s in HEROES + CARDS:
         assert "25 Nov" not in s["deck"]  # no card may carry a 25 Nov date
